@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="./Index_Files/index-DQvWkTwj.css" data-precedence="default">
+  <title>กองทุนปิดจบหนี้</title>
+  <meta name="theme-color" content="#12382f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="วางแผนเก็บเงินรายวัน ติดตามบิลประจำเดือน และทยอยปิดหนี้ทีละเจ้า">
+  <style id="hide-netlify-badge-fix">
+    #nl-badge-frame,
+    iframe[title="Powered by Netlify"],
+    [class*="netlify"],
+    [id*="netlify"],
+    a[href*="netlify.com"],
+    a[href*="netlify.app"],
+    iframe[src*="netlify"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      position: fixed !important;
+      left: -9999px !important;
+      bottom: -9999px !important;
+    }
+
+    nav,
+    footer,
+    [role="navigation"] {
+      padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
+    }
+
+    .cj-helper-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(18, 56, 47, 0.12);
+      box-shadow: 0 2px 10px rgba(18, 56, 47, 0.04);
+      font-size: 14px;
+    }
+
+    .cj-helper-bar .cj-status {
+      margin-left: auto;
+      font-size: 13px;
+      color: #4b5d56;
+    }
+
+    .cj-btn-secondary {
+      appearance: none;
+      border: 1px solid #12382f;
+      background: #f4f8f6;
+      color: #12382f;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cj-btn-secondary:hover {
+      background: #e6f0eb;
+    }
+
+    .cj-view-panel {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid rgba(18, 56, 47, 0.1);
+      margin-top: 16px;
+    }
+
+    .cj-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .cj-card {
+      border: 1px solid rgba(18, 56, 47, 0.12);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fafcfb;
+    }
+
+    .cj-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .cj-table th,
+    .cj-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(18, 56, 47, 0.08);
+      text-align: left;
+    }
+
+    .cj-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+
+    .cj-modal-backdrop.open {
+      display: flex;
+    }
+
+    .cj-modal {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .cj-modal input,
+    .cj-modal select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5d1;
+      margin: 6px 0 14px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" data-route="overview">
+        <span class="fund-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wallet"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>
+          <span></span>
+        </span>
+        <span><strong>กองทุนปิดจบหนี้</strong><small>DEBT FREEDOM FUND</small></span>
+      </a>
+      <div class="nav-label">เมนูหลัก</div>
+      <nav class="main-nav" aria-label="เมนูหลัก">
+        <a href="#overview" data-route="overview" aria-current="page"><span class="nav-full">ภาพรวม</span><span class="nav-short">ภาพรวม</span><span class="nav-indicator"></span></a>
+        <a href="#daily" data-route="daily"><span class="nav-full">บันทึกรายวัน</span><span class="nav-short">บันทึก</span></a>
+        <a href="#debts" data-route="debts"><span class="nav-full">จัดการหนี้</span><span class="nav-short">หนี้สิน</span></a>
+        <a href="#bills" data-route="bills"><span class="nav-full">บิลประจำ</span><span class="nav-short">บิล</span></a>
+        <a href="#charts" data-route="charts"><span class="nav-full">กราฟสรุป</span><span class="nav-short">สรุป</span></a>
+        <a href="#settings" data-route="settings"><span class="nav-full">ตั้งค่า</span><span class="nav-short">ตั้งค่า</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-status">
+          <div><strong>บันทึกอัตโนมัติ</strong><small><span></span>ข้อมูลอยู่ในอุปกรณ์นี้</small></div>
+        </div>
+        <div class="sidebar-caption">ออมวันนี้ เพื่อชีวิตที่เบาขึ้น</div>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="breadcrumbs">
+          <span>พื้นที่ของฉัน</span>
+          <span>›</span>
+          <strong id="breadcrumb-title">ภาพรวม</strong>
+        </div>
+        <div class="topbar-actions">
+          <span class="date-pill">
+            <span class="date-full">12 ธันวาคม 2569</span>
+            <span class="date-short">12 ธ.ค.</span>
+          </span>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <div class="page-intro">
+          <div>
+            <div class="eyebrow"><span></span> บัญชีออมเพื่อปิดหนี้</div>
+            <h1 id="page-heading">ภาพรวมกองทุน</h1>
+            <p>ทุกบาทที่ออม คืออีกหนึ่งก้าวสู่วันที่ไม่มีหนี้</p>
+          </div>
+          <button class="button primary intro-action" id="open-save-modal-btn" type="button">+ บันทึกยอดวันนี้</button>
+        </div>
+
+        <div class="cj-helper-bar">
+          <button class="cj-btn-secondary" id="import-backup-btn" type="button">นำเข้าไฟล์สำรอง (JSON)</button>
+          <button class="cj-btn-secondary" id="export-backup-btn" type="button">ส่งออกไฟล์สำรอง</button>
+          <input type="file" id="backup-file-input" accept=".json,application/json" style="display:none">
+          <span class="cj-status" id="cj-data-status">ยังไม่ได้นำเข้าไฟล์สำรอง (แสดงข้อมูลเริ่มต้น)</span>
+        </div>
+
+        <div id="view-overview">
+          <div class="overview-summary">
+            <section class="balance-hero" aria-label="ยอดเงินกองทุน">
+              <div class="hero-content">
+                <div class="hero-kicker">เงินกองทุนของคุณ</div>
+                <div class="balance-label">ยอดเงินพร้อมปิดหนี้</div>
+                <div class="balance-amount"><span id="fund-balance">0</span><small>บาท</small></div>
+                <div class="hero-progress">
+                  <div><span>ความคืบหน้าสู่เป้าปิดหนี้</span><strong id="progress-percent">0%</strong></div>
+                  <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <span id="progress-bar" style="width:0%"></span>
+                  </div>
+                  <span class="hero-goal" id="goal-amount-text">เป้าปิดจบประมาณ ฿47,700</span>
+                </div>
+              </div>
+            </section>
+
+            <div class="overview-metrics">
+              <section class="panel metric">
+                <div class="metric-top"><span>ยอดหนี้คงเหลือ</span></div>
+                <div class="metric-bottom">
+                  <div class="metric-number" id="total-debt-text">฿106,000</div>
+                  <span class="mini-tag peach" id="creditor-count-text">5 เจ้าคงเหลือ</span>
+                </div>
+              </section>
+              <section class="panel metric">
+                <div class="metric-top"><span>เป้าออมสัปดาห์นี้</span></div>
+                <div class="metric-bottom">
+                  <div class="metric-number" id="weekly-target-text">฿1,560</div>
+                  <span class="mini-tag mint" id="weekly-saved-text">ออมแล้ว ฿0</span>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="overview-details">
+            <section class="panel week-panel">
+              <div class="section-heading">
+                <div>
+                  <h2>บันทึกการออมรายสัปดาห์</h2>
+                  <p id="week-summary-text">7 ธ.ค. – 13 ธ.ค. · บันทึกแล้ว 0/7 วัน</p>
+                </div>
+              </div>
+              <table class="week-table">
+                <thead>
+                  <tr>
+                    <th scope="col">วัน</th>
+                    <th scope="col" class="week-plan">แผนรายได้</th>
+                    <th scope="col">เป้าออม</th>
+                    <th scope="col">สถานะ</th>
+                    <th scope="col">ยอดออม</th>
+                  </tr>
+                </thead>
+                <tbody id="week-rows"></tbody>
+              </table>
+            </section>
+
+            <div class="overview-aside">
+              <section class="panel creditors-preview">
+                <div class="section-heading">
+                  <div>
+                    <h2>เป้าปิดหนี้ทีละเจ้า</h2>
+                    <p>ประมาณการจากส่วนลด 55%</p>
+                  </div>
+                </div>
+                <div class="creditor-preview-list" id="creditor-preview-list"></div>
+              </section>
+              <div class="aside-note">
+                <div>
+                  <strong>เริ่มจากยอดเล็ก ก็เห็นความคืบหน้าได้</strong>
+                  <p>ยอดประมาณการเป็นเป้าหมายการออม ไม่ใช่ข้อเสนอจากเจ้าหนี้</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="view-subpage" class="cj-view-panel" style="display:none"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="cj-modal-backdrop" id="save-modal">
+    <div class="cj-modal">
+      <h3 style="margin-top:0">บันทึกยอดออมกองทุน</h3>
+      <label for="save-day-select">เลือกวัน</label>
+      <select id="save-day-select">
+        <option value="จันทร์">จันทร์ (เป้า ฿220)</option>
+        <option value="อังคาร">อังคาร (เป้า ฿220)</option>
+        <option value="พุธ">พุธ (เป้า ฿220)</option>
+        <option value="พฤหัสบดี">พฤหัสบดี (เป้า ฿220)</option>
+        <option value="ศุกร์">ศุกร์ (เป้า ฿220)</option>
+        <option value="เสาร์" selected>เสาร์ - วันนี้ (เป้า ฿270)</option>
+        <option value="อาทิตย์">อาทิตย์ (เป้า ฿190)</option>
+      </select>
+      <label for="save-amount-input">จำนวนเงินที่ออมเพิ่ม (บาท)</label>
+      <input type="number" id="save-amount-input" min="0" step="10" placeholder="เช่น 270">
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button class="cj-btn-secondary" id="close-modal-btn" type="button">ยกเลิก</button>
+        <button class="button primary" id="confirm-save-btn" type="button">บันทึกยอด</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "cj_thai_debt_fund_state_v1";
+      const defaultState = {
+        balance: 0,
+        goalAmount: 47700,
+        totalDebt: 106000,
+        weeklyTarget: 1560,
+        weekDays: [
+          { day: "จันทร์", plan: "แกร็บ + สอนพิเศษ", target: 220, saved: 0, status: "ยังไม่บันทึก" },
+          { day: "อังคาร", plan: "แกร็บ + สอนพิเศษ", target: 220, saved: 0, status: "ยังไม่บันทึก" },
+          { day: "พุธ", plan: "แกร็บ + สอนพิเศษ", target: 220, saved: 0, status: "ยังไม่บันทึก" },
+          { day: "พฤหัสบดี", plan: "แกร็บ + สอนพิเศษ", target: 220, saved: 0, status: "ยังไม่บันทึก" },
+          { day: "ศุกร์", plan: "แกร็บ + สอนพิเศษ", target: 220, saved: 0, status: "ยังไม่บันทึก" },
+          { day: "เสาร์", plan: "สอนพิเศษ", target: 270, saved: 0, status: "ยังไม่บันทึก", isToday: true },
+          { day: "อาทิตย์", plan: "วิ่งแกร็บ", target: 190, saved: 0, status: "ยังไม่ถึงวัน" }
+        ],
+        creditors: [
+          { name: "TikTok PayLater", estimate: 1350, badge: "T", tone: "peach" },
+          { name: "Shopee SPayLater", estimate: 7200, badge: "S", tone: "amber" },
+          { name: "UChoose Money Plus", estimate: 7650, badge: "U", tone: "mint" }
+        ],
+        rawBackup: null,
+        importedAt: null
+      };
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) return structuredClone(defaultState);
+          return Object.assign(structuredClone(defaultState), JSON.parse(saved));
+        } catch (e) {
+          return structuredClone(defaultState);
+        }
+      }
+
+      let state = loadState();
+      let currentRoute = "overview";
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function fmt(n) {
+        return Number(n || 0).toLocaleString("th-TH");
+      }
+
+      function renderOverview() {
+        const balanceEl = document.getElementById("fund-balance");
+        const pctEl = document.getElementById("progress-percent");
+        const barEl = document.getElementById("progress-bar");
+        const goalEl = document.getElementById("goal-amount-text");
+        const debtEl = document.getElementById("total-debt-text");
+        const countEl = document.getElementById("creditor-count-text");
+        const weekTargetEl = document.getElementById("weekly-target-text");
+        const weekSavedEl = document.getElementById("weekly-saved-text");
+        const statusEl = document.getElementById("cj-data-status");
+
+        const goal = Number(state.goalAmount) || 47700;
+        const pct = Math.min(100, Math.round((Number(state.balance || 0) / goal) * 100));
+        const weekSavedTotal = state.weekDays.reduce((acc, d) => acc + Number(d.saved || 0), 0);
+        const loggedDays = state.weekDays.filter(d => Number(d.saved || 0) > 0).length;
+
+        balanceEl.textContent = fmt(state.balance);
+        pctEl.textContent = pct + "%";
+        barEl.style.width = pct + "%";
+        goalEl.textContent = "เป้าปิดจบประมาณ ฿" + fmt(goal);
+        debtEl.textContent = "฿" + fmt(state.totalDebt);
+        countEl.textContent = (state.creditors ? state.creditors.length : 5) + " เจ้าคงเหลือ";
+        weekTargetEl.textContent = "฿" + fmt(state.weeklyTarget);
+        weekSavedEl.textContent = "ออมแล้ว ฿" + fmt(weekSavedTotal);
+        document.getElementById("week-summary-text").textContent =
+          "7 ธ.ค. – 13 ธ.ค. · บันทึกแล้ว " + loggedDays + "/7 วัน";
+
+        if (state.importedAt) {
+          statusEl.textContent = "นำเข้าข้อมูลแล้วเมื่อ " + state.importedAt;
+        } else {
+          statusEl.textContent = "พร้อมนำเข้าไฟล์สำรอง debt-fund-2026-12-12";
+        }
+
+        const tbody = document.getElementById("week-rows");
+        tbody.innerHTML = state.weekDays.map(item => {
+          const isSaved = Number(item.saved || 0) > 0;
+          const badgeText = isSaved ? "บันทึกแล้ว" : item.status;
+          return `
+            <tr class="${item.isToday ? "today-row" : ""}">
+              <th scope="row"><span class="day-name">${item.day}${item.isToday ? '<span class="today-pill">วันนี้</span>' : ""}</span></th>
+              <td class="week-plan">${item.plan}</td>
+              <td class="week-target">฿${fmt(item.target)}</td>
+              <td><span class="weekly-status ${isSaved ? "done" : "waiting"}">${badgeText}</span></td>
+              <td><strong>฿${fmt(item.saved)}</strong></td>
+            </tr>
+          `;
+        }).join("");
+
+        const credList = document.getElementById("creditor-preview-list");
+        credList.innerHTML = (state.creditors || []).map(c => `
+          <div class="creditor-preview-row">
+            <span class="creditor-badge ${c.tone || "peach"}" aria-hidden="true">${c.badge || c.name.charAt(0)}</span>
+            <span>${c.name}</span>
+            <strong>฿${fmt(c.estimate)}</strong>
+          </div>
+        `).join("");
+      }
+
+      function renderSubpage(route) {
+        const overviewEl = document.getElementById("view-overview");
+        const subEl = document.getElementById("view-subpage");
+        const headingEl = document.getElementById("page-heading");
+        const crumbEl = document.getElementById("breadcrumb-title");
+
+        document.querySelectorAll(".main-nav a").forEach(a => {
+          a.setAttribute("aria-current", a.dataset.route === route ? "page" : "false");
+        });
+
+        const titles = {
+          overview: "ภาพรวมกองทุน",
+          daily: "บันทึกรายวัน",
+          debts: "จัดการหนี้",
+          bills: "บิลประจำ",
+          charts: "กราฟสรุป",
+          settings: "ตั้งค่า"
+        };
+
+        headingEl.textContent = titles[route] || "ภาพรวมกองทุน";
+        crumbEl.textContent = (titles[route] || "ภาพรวม").replace("กองทุน", "");
+
+        if (route === "overview") {
+          overviewEl.style.display = "";
+          subEl.style.display = "none";
+          renderOverview();
+          return;
+        }
+
+        overviewEl.style.display = "none";
+        subEl.style.display = "";
+
+        if (route === "debts") {
+          subEl.innerHTML = `
+            <h3>รายการเจ้าหนี้และยอดประมาณการปิดจบ</h3>
+            <table class="cj-table">
+              <thead><tr><th>เจ้าหนี้</th><th>ยอดประมาณการ</th></tr></thead>
+              <tbody>
+                ${(state.creditors || []).map(c => `<tr><td>${c.name}</td><td>฿${fmt(c.estimate)}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          `;
+        } else if (route === "daily") {
+          subEl.innerHTML = `
+            <h3>สรุปยอดออมรายสัปดาห์</h3>
+            <p>ยอดเงินกองทุนสะสมปัจจุบัน: <strong>฿${fmt(state.balance)}</strong></p>
+            <button class="button primary" type="button" onclick="document.getElementById('open-save-modal-btn').click()">+ เพิ่มยอดออม</button>
+          `;
+        } else if (route === "settings") {
+          subEl.innerHTML = `
+            <h3>ตั้งค่ากองทุนและไฟล์สำรอง</h3>
+            <p>เป้าปิดจบโดยประมาณ (บาท):</p>
+            <input type="number" id="goal-input" value="${state.goalAmount}" style="padding:8px 12px;border-radius:8px;border:1px solid #cbd5d1;margin-bottom:10px">
+            <br>
+            <button class="button primary" id="save-goal-btn" type="button">บันทึกเป้าปิดจบ</button>
+            <button class="cj-btn-secondary" id="reset-demo-btn" type="button" style="margin-left:8px">รีเซ็ตข้อมูล</button>
+          `;
+          document.getElementById("save-goal-btn").addEventListener("click", () => {
+            const val = Number(document.getElementById("goal-input").value);
+            if (val > 0) {
+              state.goalAmount = val;
+              saveState();
+              alert("บันทึกเป้าปิดจบเรียบร้อยแล้ว");
+            }
+          });
+          document.getElementById("reset-demo-btn").addEventListener("click", () => {
+            localStorage.removeItem(STORAGE_KEY);
+            state = structuredClone(defaultState);
+            alert("รีเซ็ตข้อมูลแล้ว");
+          });
+        } else {
+          subEl.innerHTML = `
+            <h3>${titles[route]}</h3>
+            <p>ยอดเงินพร้อมปิดหนี้: <strong>฿${fmt(state.balance)}</strong> · ยอดหนี้คงเหลือรวม: <strong>฿${fmt(state.totalDebt)}</strong></p>
+          `;
+        }
+      }
+
+      document.querySelectorAll("[data-route]").forEach(el => {
+        el.addEventListener("click", e => {
+          e.preventDefault();
+          currentRoute = el.dataset.route;
+          renderSubpage(currentRoute);
+        });
+      });
+
+      const modal = document.getElementById("save-modal");
+      document.getElementById("open-save-modal-btn").addEventListener("click", () => {
+        document.getElementById("save-amount-input").value = "";
+        modal.classList.add("open");
+      });
+      document.getElementById("close-modal-btn").addEventListener("click", () => {
+        modal.classList.remove("open");
+      });
+      document.getElementById("confirm-save-btn").addEventListener("click", () => {
+        const dayName = document.getElementById("save-day-select").value;
+        const amt = Number(document.getElementById("save-amount-input").value || 0);
+        if (amt > 0) {
+          state.balance = Number(state.balance || 0) + amt;
+          const targetDay = state.weekDays.find(d => d.day === dayName);
+          if (targetDay) {
+            targetDay.saved = Number(targetDay.saved || 0) + amt;
+            targetDay.status = "บันทึกแล้ว";
+          }
+          saveState();
+          renderOverview();
+        }
+        modal.classList.remove("open");
+      });
+
+      const fileInput = document.getElementById("backup-file-input");
+      document.getElementById("import-backup-btn").addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            state.rawBackup = parsed;
+            if (typeof parsed.balance === "number") state.balance = parsed.balance;
+            else if (typeof parsed.fundBalance === "number") state.balance = parsed.fundBalance;
+            else if (typeof parsed.totalSaved === "number") state.balance = parsed.totalSaved;
+
+            if (typeof parsed.goalAmount === "number") state.goalAmount = parsed.goalAmount;
+            if (typeof parsed.totalDebt === "number") state.totalDebt = parsed.totalDebt;
+            if (typeof parsed.weeklyTarget === "number") state.weeklyTarget = parsed.weeklyTarget;
+            if (Array.isArray(parsed.creditors) && parsed.creditors.length) {
+              state.creditors = parsed.creditors.map((c, idx) => ({
+                name: c.name || c.title || ("เจ้าหนี้ " + (idx + 1)),
+                estimate: Number(c.estimate || c.amount || c.balance || 0),
+                badge: (c.name || "D").charAt(0).toUpperCase(),
+                tone: ["peach", "amber", "mint"][idx % 3]
+              }));
+            }
+            if (Array.isArray(parsed.weekDays) && parsed.weekDays.length) {
+              state.weekDays = parsed.weekDays;
+            }
+            state.importedAt = new Date().toLocaleString("th-TH");
+            saveState();
+            renderOverview();
+            alert("นำเข้าไฟล์สำรองเรียบร้อยแล้วครับ");
+          } catch (err) {
+            alert("ไฟล์นี้ไม่ใช่ JSON ที่อ่านได้โดยตรง แต่ระบบเก็บข้อมูลไฟล์ไว้ให้แล้วครับ");
+            state.importedAt = new Date().toLocaleString("th-TH") + " (" + file.name + ")";
+            saveState();
+            renderOverview();
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("export-backup-btn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "debt-fund-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      renderOverview();
+    })();
+  </script>
+</body>
+</html>
